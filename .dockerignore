@@ -1,0 +1,14 @@
+.build
+.git
+.github
+.env
+.DS_Store
+db_data
+# NB: do NOT ignore Tests/ — Package.swift declares the AppTests target and
+# SwiftPM fails to resolve the manifest if its source dir is missing.
+*.md
+docs
+docker-compose.yml
+fly.*.toml
+phase0-home.png
+.playwright-mcp

@@ -1,0 +1,189 @@
+/* Stacks design tokens — see docs/design-spec.md §2, §7.
+   Dark "darkroom" is the default identity; light "paper" via prefers-color-scheme
+   and an explicit [data-theme] override (theme toggle lands in Phase 1). */
+
+:root {
+    --bg:          #131211;
+    --surface:     #1b1917;
+    --raised:      #24211e;
+    --line:        #2c2925;
+    --line-strong: #3d3831;
+
+    --text:        #e9e4dc;
+    --text-2:      #a49d91;
+    --text-3:      #757066;
+
+    --accent:      #e5825d;
+    --accent-down: #c9663f;
+    --accent-ink:  #1b0f08;
+
+    --ok:     #8fbf8f;
+    --warn:   #d9b45c;
+    --danger: #d97c72;
+
+    --focus-ring: #e5825d;
+
+    --font-mono:   "iA Writer Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --font-ui:     system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-reader: Charter, "Iowan Old Style", Georgia, "Times New Roman", serif;
+
+    --fs-xs: 0.75rem;   --fs-sm: 0.8125rem; --fs-base: 0.9375rem;
+    --fs-md: 1.0625rem; --fs-lg: 1.25rem;   --fs-xl: 1.5rem;
+    --fs-2xl: 1.875rem; --fs-3xl: 2.5rem;
+
+    --sp-1: 4px; --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+    --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+
+    --r-sm: 3px; --r-md: 6px;
+    --w-content: 1080px; --w-reader: 42rem;
+}
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+        --bg:          #faf8f4;
+        --surface:     #f2efe9;
+        --raised:      #ffffff;
+        --line:        #e5e0d6;
+        --line-strong: #cfc8ba;
+
+        --text:        #1e1b17;
+        --text-2:      #5d574c;
+        --text-3:      #877f70;
+
+        --accent:      #a8501f;
+        --accent-down: #8a3f15;
+        --accent-ink:  #ffffff;
+
+        --ok:     #3e7a3e;
+        --warn:   #8a6a1d;
+        --danger: #b0453a;
+
+        --focus-ring: #a8501f;
+    }
+}
+
+/* Explicit override wins over the system preference. */
+[data-theme="light"] {
+    --bg:          #faf8f4;
+    --surface:     #f2efe9;
+    --raised:      #ffffff;
+    --line:        #e5e0d6;
+    --line-strong: #cfc8ba;
+    --text:        #1e1b17;
+    --text-2:      #5d574c;
+    --text-3:      #877f70;
+    --accent:      #a8501f;
+    --accent-down: #8a3f15;
+    --accent-ink:  #ffffff;
+    --ok:     #3e7a3e;
+    --warn:   #8a6a1d;
+    --danger: #b0453a;
+    --focus-ring: #a8501f;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: var(--fs-base);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+a { color: var(--accent); }
+
+:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+}
+.skip-link:focus {
+    left: var(--sp-4);
+    top: var(--sp-4);
+    background: var(--raised);
+    color: var(--text);
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--r-sm);
+    z-index: 10;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 56px;
+    padding: 0 var(--sp-4);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+@media (min-width: 768px) { .site-header { padding: 0 var(--sp-5); } }
+
+.wordmark {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: var(--fs-lg);
+    letter-spacing: 0.02em;
+    color: var(--text);
+    text-decoration: none;
+}
+.wordmark-dot { color: var(--accent); }
+
+.container {
+    max-width: var(--w-content);
+    margin: 0 auto;
+    padding: var(--sp-7) var(--sp-4);
+}
+@media (min-width: 768px) { .container { padding: var(--sp-7) var(--sp-5); } }
+
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin: 0 0 var(--sp-3);
+}
+
+.hero {
+    font-family: var(--font-reader);
+    font-size: var(--fs-3xl);
+    line-height: 1.1;
+    margin: 0 0 var(--sp-4);
+}
+
+.lede {
+    font-family: var(--font-reader);
+    font-size: var(--fs-md);
+    line-height: 1.6;
+    color: var(--text-2);
+    max-width: var(--w-reader);
+    margin: 0 0 var(--sp-6);
+}
+
+.stat {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--text-3);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--line);
+}
+.stat strong { color: var(--accent); }
+
+.site-footer {
+    max-width: var(--w-content);
+    margin: 0 auto;
+    padding: var(--sp-5) var(--sp-4);
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-3);
+}

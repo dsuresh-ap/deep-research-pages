@@ -1,0 +1,9 @@
+#extend("base"):
+#export("title"):Stacks — the open archive of AI deep research#endexport
+#export("body"):
+    <p class="eyebrow">Phase 0 · it works</p>
+    <h1 class="hero">Stacks is live.</h1>
+    <p class="lede">Server-rendered by Vapor&nbsp;+&nbsp;Leaf, reading and writing to Postgres.</p>
+    <p class="stat">Database round-trips recorded: <strong>#(pingCount)</strong></p>
+#endexport
+#endextend

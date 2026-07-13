@@ -1,0 +1,24 @@
+# Local development database. Run `docker-compose up -d` then `swift run` on the
+# host for fast iteration (no image rebuild per change). App runs in Docker only
+# in CI/prod via the Dockerfile.
+name: stacks
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: stacks
+      POSTGRES_PASSWORD: stacks
+      POSTGRES_DB: stacks
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stacks -d stacks"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db_data:
