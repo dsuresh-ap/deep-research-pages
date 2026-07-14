@@ -1,7 +1,7 @@
 # Fly config — PROD app. Deploy with: fly deploy -c fly.prod.toml
 # App name must be globally unique on Fly; rename if taken.
-app = "stacks"
-primary_region = "sjc"
+app = "deep-research-pages"
+primary_region = "ewr"
 
 [build]
 
@@ -17,6 +17,7 @@ primary_region = "sjc"
   auto_stop_machines = "stop"
   auto_start_machines = true
   min_machines_running = 1
+  processes = ["app"]
 
   [[http_service.checks]]
     interval = "15s"
